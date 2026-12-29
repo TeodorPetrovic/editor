@@ -245,14 +245,11 @@ declare module '#blokkli-build/${template.name}' {
   }
 
   /**
-   * Add a template path to Nitro's externals.inline for server-side usage.
+   * Add a template path to Nuxt's build transpile list for server-side usage.
    * @see https://github.com/nuxt/nuxt/issues/28995
    */
   private inlineForNitro(path: string) {
     const nuxt = this.helper.nuxt
-    nuxt.options.nitro.externals ||= {}
-    nuxt.options.nitro.externals.inline ||= []
-    nuxt.options.nitro.externals.inline.push(path)
     nuxt.options.build.transpile.push(path)
   }
 

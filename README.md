@@ -58,6 +58,21 @@ keeps everything in local storage, and the sandbox (`sandbox/`), a Drupal site
 with its own Nuxt app, which runs in [ddev](https://ddev.com).
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up both.
 
+### Nuxt 5 alpha example
+
+The repository's dependencies are pinned to Nuxt `5.0.0-alpha.1`. To run the
+small local-only editor example, install Bun and use Node.js `^22.22.0`,
+`^24.15.0`, or `>=26.0.0`.
+
+```sh
+bun install
+bun run dev:nuxt5-alpha
+```
+
+Open `http://localhost:3000`. The example uses the minimal playground's local
+adapter and sample title, text, and horizontal-rule blocks; edits stay in
+memory for the current session.
+
 ## Acknowledgments
 
 blökkli was developed by [dulnan](https://github.com/dulnan) at

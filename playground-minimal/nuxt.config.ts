@@ -1,4 +1,7 @@
 export default defineNuxtConfig({
+  future: {
+    compatibilityVersion: 5,
+  },
   ssr: false,
   modules: ['../src/module'],
 
@@ -7,10 +10,15 @@ export default defineNuxtConfig({
   },
 
   app: {
-    rootId: 'nuxt-root',
     head: {
-      viewport:
-        'width=device-width, height=device-height, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0',
+      title: 'blökkli Nuxt 5 alpha playground',
+      meta: [
+        {
+          name: 'description',
+          content: 'A local example of the blökkli editor running on Nuxt 5 alpha.',
+        },
+      ],
+      viewport: 'width=device-width, initial-scale=1.0',
     },
   },
 

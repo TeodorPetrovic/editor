@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "#blokkli/analyzer": ["runtime/editor/features/analyze/analyzers"],
+      "#blokkli/analyzer/*": ["runtime/editor/features/analyze/analyzers/*"],
+      "#blokkli/types": ["runtime/types"],
+      "#blokkli/types/*": ["runtime/types/*"],
+      "#blokkli/constants": ["runtime/constants"],
+      "#blokkli/constants/*": ["runtime/constants/*"],
+      "#blokkli/editor": ["runtime/editor"],
+      "#blokkli/editor/*": ["runtime/editor/*"],
+      "#blokkli/helpers": ["runtime/helpers"],
+      "#blokkli/helpers/*": ["runtime/helpers/*"],
+      "#blokkli/runtime-helpers": ["runtime/helpers/runtimeHelpers"],
+      "#blokkli/runtime-helpers/*": ["runtime/helpers/runtimeHelpers/*"],
+      "#blokkli/agent/app": ["modules/agent/runtime/app"],
+      "#blokkli/agent/app/*": ["modules/agent/runtime/app/*"],
+      "#blokkli/agent/shared": ["modules/agent/runtime/shared"],
+      "#blokkli/agent/shared/*": ["modules/agent/runtime/shared/*"],
+      "#blokkli/agent/server": ["modules/agent/runtime/server"],
+      "#blokkli/agent/server/*": ["modules/agent/runtime/server/*"],
+      "#blokkli/charts/types": ["modules/charts/runtime/types"],
+      "#blokkli/charts/definition": [
+        "modules/charts/runtime/chart-types/definition"
+      ],
+      "#blokkli/charts/definition/*": [
+        "modules/charts/runtime/chart-types/definition/*"
+      ],
+      "#blokkli/charts/adapter": [
+        "modules/charts/runtime/helpers/adapterTypes"
+      ],
+      "#blokkli/charts/components": ["modules/charts/runtime/components"],
+      "#blokkli/iframes/types": ["modules/iframes/runtime/types"],
+      "#blokkli/iframes/components": ["modules/iframes/runtime/components"],
+      "#blokkli/drupal": ["modules/drupal/runtime"],
+      "#blokkli/drupal-adapter": ["modules/drupal/runtime/adapter"],
+      "#blokkli/table-of-contents": [
+        "modules/table-of-contents/runtime/types"
+      ]
+    }
+  }
+}

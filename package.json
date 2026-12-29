@@ -115,6 +115,7 @@
     "typecheck:sandbox-frontend": "vue-tsc --noEmit -p ./sandbox/frontend/.nuxt/tsconfig.app.json && vue-tsc --noEmit -p ./sandbox/frontend/.nuxt/tsconfig.server.json",
     "typecheck:sandbox-control": "vue-tsc --noEmit -p ./sandbox/control/.nuxt/tsconfig.app.json && vue-tsc --noEmit -p ./sandbox/control/.nuxt/tsconfig.server.json",
     "dev:minimal": "nuxi dev playground-minimal --host",
+    "dev:nuxt5-alpha": "bun run changelog && bun run styles:build && nuxi dev playground-minimal --host",
     "drupal:schema": "sandbox/drupal/vendor/bin/drush cr && sandbox/drupal/vendor/bin/drush blokkli-playground:schema \"$PWD/build/drupal-schema.graphql\"",
     "sandbox:block-images": "bun scripts/block-images/index.ts",
     "sandbox:build": "bun run sandbox:prepare && nuxi build sandbox/frontend && nuxi build sandbox/control",
@@ -147,7 +148,7 @@
   "dependencies": {
     "@floating-ui/dom": "^1.7.6",
     "@material-symbols/svg-600": "0.45.1",
-    "@nuxt/kit": "^4.6.1",
+    "@nuxt/kit": "5.0.0-alpha.1",
     "@tiptap/core": "^3.26.1",
     "@tiptap/extension-emoji": "^3.26.1",
     "@tiptap/extension-list": "^3.26.1",
@@ -189,7 +190,7 @@
     "@nuxt/devtools": "^3.4.3",
     "@nuxt/eslint-config": "^1.16.0",
     "@nuxt/module-builder": "^1.0.2",
-    "@nuxt/schema": "^4.6.1",
+    "@nuxt/schema": "5.0.0-alpha.1",
     "@nuxt/test-utils": "^4.0.3",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/postcss": "^4.3.1",
@@ -213,9 +214,11 @@
     "eslint-plugin-sonarjs": "^4.0.3",
     "eslint-plugin-tailwindcss": "^4.0.0-beta.0",
     "gettext-parser": "^9.0.2",
+    "jiti": "^2.7.0",
     "jsdom": "^30.1.3",
     "mammoth": "^1.12.0",
-    "nuxt": "^4.6.1",
+    "nitro": "^3.0.26122300",
+    "nuxt": "5.0.0-alpha.1",
     "nuxt-easy-texts": "^2.2.0",
     "nuxt-graphql-middleware": "^5.4.0",
     "nuxt-language-negotiation": "^2.0.2",
@@ -247,7 +250,7 @@
     "vite-plugin-glsl": "^1.6.0",
     "vitepress": "^2.0.0-alpha.17",
     "vitest": "^4.1.9",
-    "vue-router": "^5.1.0",
+    "vue-router": "^5.5.1",
     "vue-tsc": "^3.3.5",
     "vue3-click-away": "^1.2.4",
     "vuepal": "^3.0.6"
@@ -276,7 +279,7 @@
     "tailwindcss": "*",
     "turndown": "^7.2.2",
     "typescript": "^5.0.0 || ^6.0.0",
-    "vue": "^3.5.34"
+    "vue": "^3.5.46"
   },
   "peerDependenciesMeta": {
     "@anthropic-ai/sdk": {
@@ -330,11 +333,11 @@
   },
   "overrides": {
     "lodash": "^4.17.24",
-    "vue": "^3.5.34",
+    "vue": "^3.5.46",
     "xss": "1.0.15"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": "^22.22.0 || ^24.15.0 || >=26.0.0"
   },
   "packageManager": "bun@1.3.14",
   "trustedDependencies": [

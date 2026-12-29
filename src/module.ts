@@ -1,4 +1,4 @@
-import { version, name } from './../package.json'
+import packageJson from './../package.json' with { type: 'json' }
 import {
   addBuildPlugin,
   addPlugin,
@@ -31,6 +31,7 @@ import { mangleVueSFC } from './build/mangleTransform'
 import type { Blokkli } from './modules/defineBlokkliModule'
 
 const logger = useLogger('@blokkli/editor')
+const { version, name } = packageJson
 
 // The type assertion ensures that rollup-plugin-dts (used by @nuxt/module-builder)
 // emits the proper NuxtModule type in dist/module.d.mts instead of falling back
@@ -41,7 +42,7 @@ export default defineNuxtModule<ModuleOptions>({
     configKey: 'blokkli',
     version,
     compatibility: {
-      nuxt: '>=4.4.0',
+      nuxt: '>=4.4.0 || ^5.0.0-0',
     },
   },
   defaults: {

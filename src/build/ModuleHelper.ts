@@ -433,13 +433,10 @@ export class ModuleHelper implements ValidationInterface {
   }
 
   /**
-   * Add a path to Nitro's externals.inline for server-side usage.
+   * Add a path to Nuxt's build transpile list for server-side usage.
    * @see https://github.com/nuxt/nuxt/issues/28995
    */
   public inlineForNitro(path: string) {
-    this.nuxt.options.nitro.externals ||= {}
-    this.nuxt.options.nitro.externals.inline ||= []
-    this.nuxt.options.nitro.externals.inline.push(path)
     this.nuxt.options.build.transpile.push(path)
   }
 
