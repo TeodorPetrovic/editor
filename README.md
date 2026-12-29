@@ -69,9 +69,9 @@ bun install
 bun run dev:nuxt5-alpha
 ```
 
-Open `http://localhost:3000`. The example uses the minimal playground's local
-adapter and sample title, text, and horizontal-rule blocks; edits stay in
-memory for the current session.
+Open `http://localhost:3000` for a blog index with three sample stories. Open a
+story to edit its title, paragraphs, and pull quote. The demo adapter keeps
+edits in memory; reloading the page restores the sample content.
 
 ## Acknowledgments
 

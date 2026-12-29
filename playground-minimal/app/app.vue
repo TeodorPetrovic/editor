@@ -1,5 +1,5 @@
 <template>
-  <div class="bk-main-canvas">
+  <div id="nuxt-root" class="bk-main-canvas">
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

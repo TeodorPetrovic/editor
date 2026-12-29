@@ -1,3 +1,5 @@
+/// <reference path="./vue-shims.d.ts" />
+
 import type { FieldListItem } from './field'
 
 export type { FieldListItem }

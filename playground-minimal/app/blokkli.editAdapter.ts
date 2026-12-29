@@ -1,31 +1,42 @@
 import { defineBlokkliEditAdapter } from '#blokkli/editor/adapter'
+import type { UserPermissions } from '#blokkli/editor/types/permissions'
 import type { FieldListItem } from '#blokkli/types'
-import { getBlocks } from './../helpers/minimalState'
+import { getBlocks, getEntityLabel } from './../helpers/blogContent'
 
 type CustomMinimalState = {
   blocks: FieldListItem[]
+  label: string
+  bundleLabel: string
 }
 
 const getPropsForNewBlock = (bundle: string) => {
   if (bundle === 'text') {
     return {
-      text: 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.',
+      text: 'Add a paragraph to your story.',
     }
   } else if (bundle === 'title') {
     return {
-      title: 'Hello world',
+      title: 'A new section',
+    }
+  } else if (bundle === 'quote') {
+    return {
+      quote: 'Add a thoughtful pull quote.',
+      author: '',
     }
   }
 
   return {}
 }
 
-export default defineBlokkliEditAdapter<CustomMinimalState>((_ctx) => {
+export default defineBlokkliEditAdapter<CustomMinimalState>((ctx) => {
+  const content = getEntityLabel(ctx.value.entityUuid)
   const minimalState: CustomMinimalState = {
-    blocks: getBlocks(),
+    blocks: getBlocks(ctx.value.entityUuid),
+    label: content.label,
+    bundleLabel: content.bundleLabel,
   }
 
-  const moveBlock = (uuid: string, afterUuid?: string) => {
+  const moveBlock = (uuid: string, afterUuid?: string | null) => {
     const blockIndex = minimalState.blocks.findIndex((v) => v.uuid === uuid)
 
     // Block does not exist.
@@ -53,12 +64,31 @@ export default defineBlokkliEditAdapter<CustomMinimalState>((_ctx) => {
     loadState() {
       return Promise.resolve(minimalState)
     },
+    getUserPermissions() {
+      return Promise.resolve(['use_blokkli'] as UserPermissions[])
+    },
+    getCurrentUser() {
+      return Promise.resolve({
+        id: 'fieldnote-editor',
+        name: 'Fieldnote Editor',
+      })
+    },
     mapState(state) {
       return {
         currentIndex: -1,
         mutations: [],
         currentUserIsOwner: true,
         ownerName: '',
+        publishOptions: {
+          canPublish: false,
+          isRevisionable: false,
+          hasRevisionLogMessage: false,
+          lastChanged: null,
+          canSchedule: false,
+          publishOn: null,
+          publishLanguages: [],
+          revisionLogMessage: null,
+        },
         mutatedState: {
           mutatedOptions: state.blocks.reduce<
             Record<string, Record<string, any>>
@@ -79,9 +109,9 @@ export default defineBlokkliEditAdapter<CustomMinimalState>((_ctx) => {
           ],
         },
         entity: {
-          label: 'Minimal Example',
+          label: state.label,
           status: true,
-          bundleLabel: 'Page',
+          bundleLabel: state.bundleLabel,
         },
         translationState: {
           isTranslatable: false,
@@ -94,14 +124,22 @@ export default defineBlokkliEditAdapter<CustomMinimalState>((_ctx) => {
         {
           id: 'text',
           label: 'Text',
+          permissions: ['add', 'edit', 'delete'],
         },
         {
           id: 'horizontal_rule',
           label: 'Horizontal Rule',
+          permissions: ['add', 'edit', 'delete'],
         },
         {
           id: 'title',
           label: 'Title',
+          permissions: ['add', 'edit', 'delete'],
+        },
+        {
+          id: 'quote',
+          label: 'Pull quote',
+          permissions: ['add', 'edit', 'delete'],
         },
       ])
     },
@@ -111,11 +149,11 @@ export default defineBlokkliEditAdapter<CustomMinimalState>((_ctx) => {
         {
           name: 'content_blocks',
           entityType: 'content',
-          entityBundle: 'page',
+          entityBundle: ctx.value.entityBundle,
           label: 'Blocks',
           cardinality: -1,
           canEdit: true,
-          allowedBundles: ['title', 'text', 'horizontal_rule'],
+          allowedBundles: ['title', 'text', 'quote', 'horizontal_rule'],
         },
       ])
     },
@@ -124,6 +162,7 @@ export default defineBlokkliEditAdapter<CustomMinimalState>((_ctx) => {
       const newBlock = {
         uuid: Math.round(Date.now() + Math.random() * 100000000).toString(),
         bundle: e.bundle,
+        isVisible: true,
         props: getPropsForNewBlock(e.bundle),
       }
 
@@ -144,7 +183,7 @@ export default defineBlokkliEditAdapter<CustomMinimalState>((_ctx) => {
     },
 
     moveBlock(e) {
-      const success = moveBlock(e.item.uuid, e.afterUuid)
+      const success = moveBlock(e.item.block.uuid, e.afterUuid)
       return Promise.resolve({ success, state: minimalState })
     },
 

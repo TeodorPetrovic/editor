@@ -1,3 +1,8 @@
+import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
+
+const exampleRoot = fileURLToPath(new URL('.', import.meta.url))
+
 export default defineNuxtConfig({
   future: {
     compatibilityVersion: 5,
@@ -11,11 +16,11 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'blökkli Nuxt 5 alpha playground',
+      title: 'Fieldnote Journal — Notes on thoughtful work',
       meta: [
         {
           name: 'description',
-          content: 'A local example of the blökkli editor running on Nuxt 5 alpha.',
+          content: 'Stories about design, technology, and making things with care, built with blökkli on Nuxt 5 alpha.',
         },
       ],
       viewport: 'width=device-width, initial-scale=1.0',
@@ -23,6 +28,10 @@ export default defineNuxtConfig({
   },
 
   blokkli: {
+    pattern: [
+      join(exampleRoot, 'app/components/Blokkli/**/*.vue'),
+      join(exampleRoot, 'app/pages/**/*.vue'),
+    ],
     itemEntityType: 'paragraph',
   },
   typescript: {
