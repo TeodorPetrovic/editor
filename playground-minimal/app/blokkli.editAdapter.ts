@@ -103,7 +103,7 @@ export default defineBlokkliEditAdapter<CustomMinimalState>((ctx) => {
             {
               name: 'content_blocks',
               entityType: 'content',
-              entityUuid: '1',
+              entityUuid: ctx.value.entityUuid,
               list: state.blocks,
             },
           ],
