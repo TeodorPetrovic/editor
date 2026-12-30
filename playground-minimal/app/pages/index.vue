@@ -7,6 +7,7 @@
           entity-type="content"
           entity-bundle="blog_home"
           entity-uuid="journal-home"
+          :language="language"
           edit-label="Edit journal introduction"
           :permissions="['edit']"
         >
@@ -74,8 +75,16 @@
 </template>
 
 <script lang="ts" setup>
+import { computed } from 'vue'
+import { useRoute } from '#imports'
 import { blogPosts, getBlocks } from '../../helpers/blogContent'
 
+const route = useRoute()
+const language = computed(() =>
+  typeof route.query.language === 'string' && route.query.language
+    ? route.query.language
+    : 'en',
+)
 const homeBlocks = getBlocks('journal-home')
 </script>
 

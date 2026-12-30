@@ -600,8 +600,11 @@ export default function (
   })
 
   const locale = computed<string>(() => {
-    const lang = interfaceLanguage.value
-    return localeMap[lang] || lang
+    // Minimal adapters can omit their language context. Intl APIs reject an
+    // empty locale, so keep editor date, number, and relative-time formatting
+    // available with the browser-independent English fallback in that case.
+    const lang = interfaceLanguage.value?.trim()
+    return localeMap[lang] || lang || 'en'
   })
 
   const nestedEditorKey = ref('')

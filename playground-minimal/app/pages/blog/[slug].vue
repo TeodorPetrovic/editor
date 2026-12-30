@@ -33,6 +33,7 @@
         entity-type="content"
         entity-bundle="blog_post"
         :entity-uuid="`story:${post.slug}`"
+        :language="language"
         edit-label="Edit this story"
         :permissions="['edit']"
       >
@@ -63,6 +64,11 @@ import { useRoute, createError } from '#imports'
 import { blogPosts, getBlocks, getBlogPost } from '../../../helpers/blogContent'
 
 const route = useRoute()
+const language = computed(() =>
+  typeof route.query.language === 'string' && route.query.language
+    ? route.query.language
+    : 'en',
+)
 const post = computed(() => {
   const slug = Array.isArray(route.params.slug)
     ? route.params.slug[0] || ''
