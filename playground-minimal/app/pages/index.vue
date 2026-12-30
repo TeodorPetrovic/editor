@@ -93,6 +93,10 @@ const homeBlocks = getBlocks('journal-home')
   border-bottom: 1px solid #e8e7e1;
 }
 
+.intro-copy {
+  min-width: 0;
+}
+
 .eyebrow {
   display: flex;
   align-items: center;
@@ -114,6 +118,7 @@ const homeBlocks = getBlocks('journal-home')
 }
 
 .intro-copy :deep(h1) {
+  width: 100%;
   max-width: 720px;
   margin: 0;
   color: #24362d;
@@ -126,10 +131,14 @@ const homeBlocks = getBlocks('journal-home')
 
 .intro-copy :deep(p) {
   max-width: 560px;
-  margin: 24px 0 0;
+  margin: 32px 0 0;
   color: #68766c;
   font-size: 17px;
   line-height: 1.8;
+}
+
+.intro-copy > .eyebrow {
+  margin: 0 0 32px;
 }
 
 .intro-note {

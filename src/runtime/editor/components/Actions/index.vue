@@ -78,7 +78,7 @@ useStickyToolbar(el, {
   getPlacementY: () => 'top',
   shouldUpdate: () => !ui.actionsToolbarLocked.value && isVisible.value,
   getHeight: () => ACTIONS_HEIGHT,
-  getMargin: () => 30,
+  getMargin: () => 72,
 })
 
 let mouseLeaveTimeout: number | null = null
