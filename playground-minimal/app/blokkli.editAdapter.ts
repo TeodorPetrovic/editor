@@ -163,6 +163,10 @@ export default defineBlokkliEditAdapter<CustomMinimalState>((ctx) => {
         uuid: Math.round(Date.now() + Math.random() * 100000000).toString(),
         bundle: e.bundle,
         isVisible: true,
+        editContext: {
+          isPublished: false,
+          isNew: true,
+        },
         props: getPropsForNewBlock(e.bundle),
       }
 

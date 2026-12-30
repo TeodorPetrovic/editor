@@ -197,7 +197,15 @@ export const getBlocks = (entityUuid: string): FieldListItem[] => {
     : undefined
   const blocks = entityUuid === 'journal-home' ? homeBlocks : story?.blocks || []
 
-  return JSON.parse(JSON.stringify(blocks))
+  return (JSON.parse(JSON.stringify(blocks)) as FieldListItem[]).map(
+    (block) => ({
+      ...block,
+      editContext: block.editContext ?? {
+        isPublished: true,
+        isNew: false,
+      },
+    }),
+  )
 }
 
 export const getEntityLabel = (entityUuid: string) => {
