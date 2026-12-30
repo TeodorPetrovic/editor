@@ -699,8 +699,13 @@ export default function (
       return
     }
 
-    const canvasWidth = ui.viewport.value.width * dpi.value
-    const canvasHeight = ui.viewport.value.height * dpi.value
+    // The overlay canvas can be narrower than the browser viewport when the
+    // editor layout reserves space for sidebars. Size its backing store from
+    // the canvas's rendered box so CSS pixels and renderer coordinates stay
+    // aligned at wide viewport sizes.
+    const rect = canvasElement.getBoundingClientRect()
+    const canvasWidth = Math.round(rect.width * dpi.value)
+    const canvasHeight = Math.round(rect.height * dpi.value)
 
     // Only update if size changed
     if (canvasWidth !== lastCanvasWidth || canvasHeight !== lastCanvasHeight) {
@@ -939,7 +944,14 @@ export default function (
     gl: WebGLRenderingContext,
     programInfo: ProgramInfo,
   ) {
-    const resolution = [ui.viewport.value.width, ui.viewport.value.height]
+    // The editor canvas only covers the page viewport, not the sidebars.
+    // Renderer geometry is measured in CSS pixels, so normalize against the
+    // canvas's visible box instead of the full browser viewport.
+    const canvasRect = canvasElement?.getBoundingClientRect()
+    const resolution = [
+      canvasRect?.width ?? ui.viewport.value.width,
+      canvasRect?.height ?? ui.viewport.value.height,
+    ]
     gl.uniform2fv(
       gl.getUniformLocation(programInfo.program, 'u_resolution'),
       resolution,
